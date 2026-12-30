@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>SELVAGEM</title>
+<meta name="description" content="RPG de ação visto de cima: caça, pesca, fabricação e escolhas numa floresta do folclore brasileiro.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SELVAGEM">
+<meta property="og:description" content="RPG de ação com o folclore brasileiro. Jogue de graça no navegador do computador.">
+<meta property="og:url" content="https://lucas9999999990.github.io/selvagem/">
+<meta property="og:image" content="https://lucas9999999990.github.io/selvagem/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.png">
+<link rel="stylesheet" href="css/jogo.css">
+</head>
+<body>
+<canvas id="tela" aria-label="Cena do jogo"></canvas>
+
+<div id="hud" class="some">
+  <div id="vida"><i id="hRosto" class="ic"></i><div><div class="linha"><b id="hNivel"></b><span id="hEfeitos"></span></div><div class="barra v"><i id="hHp"></i><span id="hHpT"></span></div><div class="barra f" id="hFolB"><i id="hFol"></i></div><div class="barra x"><i id="hXp"></i></div></div></div>
+  <div id="maos"><div id="hA1" class="casa"></div><div id="hA2" class="casa"></div><div id="hCura" class="casa"></div><div id="hFrasco" class="casa"></div><div id="hH1" class="casa hab some"></div><div id="hH2" class="casa hab some"></div><div id="hH3" class="casa hab some"></div><div id="hH4" class="casa hab some"></div><div id="hP1" class="casa hab pod some"></div><div id="hP2" class="casa hab pod some"></div><div id="hP3" class="casa hab pod some"></div></div>
+  <div id="rumo"><div class="topo"><span id="hHora"></span><span id="hMoeda"></span></div><div id="missao"><i id="seta"></i><div><b id="mNome"></b><p id="mNota"></p><small id="mDist"></small></div></div></div>
+  <div id="chefe" class="some"><b></b><div class="barra v"><i></i></div></div>
+  <button id="usar" class="some"></button>
+  <div id="coletas"></div>
+</div>
+<div id="lugar" class="some"></div>
+<div id="titulao" class="some"><b></b><span></span></div>
+<div id="achado" class="some"><i class="ic"></i><div><b></b><p></p></div></div>
+<div id="pescado" class="some"></div>
+<div id="avisos"></div>
+<div id="dica" class="some"></div>
+<div id="balao" class="some"></div>
+
+<div id="extras"><button id="btCav" class="some" data-f="cavalo">Cavalo</button><button id="btObra" class="some" data-f="abrirObra">Construir</button></div>
+<div id="obra"></div>
+
+<div id="conversa" class="some"><i class="ic" id="cRosto"></i><div class="fala"><b id="cNome"></b><p id="cTexto"></p><div id="cOps"></div><small id="cMais">Continuar</small></div></div>
+
+<div id="toque">
+  <div id="manche"><i></i></div>
+  <div id="botoes"><button data-a="ataque" class="b1">Atacar</button><button data-a="esquiva" class="b2">Esquiva</button><button data-a="aparar" class="b3">Aparar</button><button data-a="troca" class="b4">Trocar</button><button data-a="pocao" class="b5">Curar</button><button data-a="frasco" class="b6">Frasco</button></div>
+  <div id="habs"><button data-a="hab1" id="tH1" class="some"></button><button data-a="hab2" id="tH2" class="some"></button><button data-a="hab3" id="tH3" class="some"></button><button data-a="hab4" id="tH4" class="some"></button><button data-a="pod1" id="tP1" class="pod some"></button><button data-a="pod2" id="tP2" class="pod some"></button><button data-a="pod3" id="tP3" class="pod some"></button></div>
+  <div id="cantos"><button data-t="caderno">Caderno</button><button data-t="pausa">Pausa</button></div>
+</div>
+
+<div id="modal" class="some"></div>
+<div id="titulo"><div class="nome"><h1>SELVAGEM</h1><p>Do Pouso do Ipê ao rio grande</p></div><div id="menuTitulo"><div id="carga"><i></i></div><small id="cargaT">Abrindo a mata</small></div><small id="rodape"></small></div>
+<div id="vela"><p></p></div>
+
+<script src="js/arte_dados.js"></script>
+<script src="js/armaduras_dados.js"></script>
+<script src="js/vila_dados.js"></script>
+<script src="js/fazenda_dados.js"></script>
+<script src="js/novos_dados.js"></script>
+<script src="js/efeitos_dados.js"></script>
+<script src="js/lendas_dados.js"></script>
+<script src="js/arsenal_dados.js"></script>
+<script src="js/armas_dados.js"></script>
+<script src="js/tiros_dados.js"></script>
+<script src="js/regioes_dados.js"></script>
+<script src="js/monta_dados.js"></script>
+<script src="js/mapa_dados.js"></script>
+<script src="js/som_dados.js"></script>
+<script src="js/nucleo.js"></script>
+<script src="js/nitidez.js"></script>
+<script src="js/dados.js"></script>
+<script src="js/arvore_dados.js"></script>
+<script src="js/visao.js"></script>
+<script src="js/mundo.js"></script>
+<script src="js/seres.js"></script>
+<script src="js/impacto.js"></script>
+<script src="js/efeitos.js"></script>
+<script src="js/frascos.js"></script>
+<script src="js/historia.js"></script>
+<script src="js/pesca.js"></script>
+<script src="js/armaduras.js"></script>
+<script src="js/caipora.js"></script>
+<script src="js/feras.js"></script>
+<script src="js/aldeias.js"></script>
+<script src="js/fazenda.js"></script>
+<script src="js/cerrado.js"></script>
+<script src="js/lendas.js"></script>
+<script src="js/jogo.js"></script>
+<script src="js/som.js"></script>
+<script src="js/clique.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/obra.js"></script>
+<script src="js/arsenal.js"></script>
+<script src="js/luvas.js"></script>
+<script src="js/habilidades.js"></script>
+<script src="js/arvore.js"></script>
+<script src="js/brasil.js"></script>
+<script src="js/suave.js"></script>
+</body>
+</html>
