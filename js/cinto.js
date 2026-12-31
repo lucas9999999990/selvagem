@@ -26,8 +26,10 @@ const Cinto = {
   /* ---- tamanho: cabe em qualquer janela e cresce um pouco em tela grande ---- */
   mede() {
     const e = $('cinto'), w = e.offsetWidth; if (!w) return; const k = clamp(Math.min((innerWidth - 12) / w, Math.max(.72, innerHeight / 740)), .36, 1.3), d = Math.min(3, Math.max(1, (devicePixelRatio || 1) * k)); e.style.setProperty('--ck', k.toFixed(3)); document.body.style.setProperty('--bc', Math.round(120 * k) + 'px');
-    if (Math.abs(d - this.dpr) > .01) { this.dpr = d; this.prepara(this.cv.v, this.cores.v); this.prepara(this.cv.f, this.cores.f); const x = $('cXp'); x.width = x.height = Math.round(62 * d); UI.ult.cXp = null; }
+    if (Math.abs(d - this.dpr) > .01) { this.dpr = d; this.prepara(this.cv.v, this.cores.v); this.prepara(this.cv.f, this.cores.f); const x = $('cXp'); x.width = x.height = Math.round(62 * d); UI.ult.cXp = null; for (const q of 'vf') this.pinta(this.cv[q], this.cores[q], this.ult); if (S) this.anel(clamp(S.xp / xpPara(S.nivel), 0, 1)); }
   },
+
+  anel(x) { const e = $('cXp'), g = e.getContext('2d'), d = this.dpr; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, 62, 62); if (x <= 0) return; g.lineCap = 'round'; for (const [c, w] of [['#4a7420', 4.4], ['#a4d85a', 3], ['rgba(240,255,200,.7)', 1]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(31, 31, 26.5, -PI / 2, -PI / 2 + x * PI * 2); g.stroke(); } },
 
   /* ---- efeitos em ícones, com o tempo correndo em volta ---- */
   efs() {
@@ -50,7 +52,7 @@ const Cinto = {
     this.anda(v, P.hp / P.max, dt, 520); this.anda(f, P.fol / P.folMax, dt, 260); U.por('cVn', Math.max(0, Math.ceil(P.hp)), (_, n) => $('cV').children[1].textContent = n); U.por('cVm', P.max, (_, n) => $('cV').children[2].textContent = 'de ' + n); U.por('cFn', Math.max(0, Math.floor(P.fol)), (_, n) => $('cF').children[1].textContent = n);
     if (t - this.pin > 38) { for (const [c, K] of [[v, this.cores.v], [f, this.cores.f]]) { const m = Math.round(c.v * 500) * 1000 + Math.round(c.f * 500); if (this.manso && m === c.des) continue; c.des = m; this.pinta(c, K, t); } this.pin = t; }
     const mal = this.mal(); U.por('mal', mal, () => { $('cV').classList.toggle('baixa', mal); $('sangue').classList.toggle('some', !mal); });
-    const x = clamp(S.xp / xpPara(S.nivel), 0, 1); U.por('cXp', Math.round(x * 200), () => { const e = $('cXp'), g = e.getContext('2d'), d = this.dpr; g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, 62, 62); if (x <= 0) return; g.lineCap = 'round'; for (const [c, w] of [['#4a7420', 4.4], ['#a4d85a', 3], ['rgba(240,255,200,.7)', 1]]) { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(31, 31, 26.5, -PI / 2, -PI / 2 + x * PI * 2); g.stroke(); } });
+    const x = clamp(S.xp / xpPara(S.nivel), 0, 1); U.por('cXp', Math.round(x * 200), () => this.anel(x));
     U.por('cNi', S.nivel, (_, n) => { $('fivela').children[2].textContent = n; if (n > this.nivel) { const e = $('fivela'); e.classList.remove('subiu'); void e.offsetWidth; e.classList.add('subiu'); } this.nivel = n; });
     const pts = S.pontos + S.pTal; U.por('cPt', [pts, I.usaCtrl].join(), () => { const e = $('cPts'); e.classList.toggle('some', !pts); e.innerHTML = `<b>${pts}</b> ${pts > 1 ? 'pontos' : 'ponto'} <kbd>${tecla('bolsa')}</kbd>`; });
     if (J.t % 3 === 0) this.efeitos(); if (J.perigo > 0 || J.chefe || J.briga || P.hp < P.max * .98 || UI.fila) this.cl = t; U.por('quieta', !!J.op.disc && t - (this.cl || 0) > 4000, (_, q) => $('cinto').classList.toggle('quieta', q));
