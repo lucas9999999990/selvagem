@@ -197,7 +197,7 @@ const Lendas = {
   tick() {
     if (J.t % 30 !== 11 || UI.aberto()) return; if (!J.briga && !J.chefe && (S.etapa >= 9 || S.nivel >= 10) && !J.perigo) { if (!S.miss.saci) { S.miss.saci = 'ativa'; S.miss.mula = 'ativa'; UI.titulo('Duas histórias novas', 'Vento de um pé só, e Fogo no lugar da cabeça'); Som.fx('missao'); if (!S.segue) S.segue = 'saci'; UI.sujo = 1; Historia.marcas(); } }
     if (J.briga || J.chefe || P.est === 'morta' || Faz.obra) return;
-    const p = LENDAS_LUTA; if (this.temSaci() && dist(P.x, P.y, p.saci[0], p.saci[1]) < 150 && folha('b_saci')) { if (P.monta) Faz.desce(); const a = Math.atan2(P.y - p.saci[1], P.x - p.saci[0]) + PI; criarSaci(p.saci[0] + Math.cos(a) * 200, p.saci[1] + Math.sin(a) * 170); return; }
+    const p = LENDAS_LUTA; if (this.temSaci() && dist(P.x, P.y, p.saci[0], p.saci[1]) < 150 && folha(FOLHA_DE.saci)) { if (P.monta) Faz.desce(); const a = Math.atan2(P.y - p.saci[1], P.x - p.saci[0]) + PI; criarSaci(p.saci[0] + Math.cos(a) * 200, p.saci[1] + Math.sin(a) * 170); return; }
     if (this.temMula() && dist(P.x, P.y, p.mula[0], p.mula[1]) < 140 && folha('b_mula')) { if (P.monta) Faz.desce(); const a = Math.atan2(P.y - p.mula[1], P.x - p.mula[0]) + PI, e = criarMula(p.mula[0] + Math.cos(a) * 215, p.mula[1] + Math.sin(a) * 180); desentalar(e, e.r); }
   },
   // sinais de longe: poeira que roda na campina, tropel e clarão na capela
@@ -205,4 +205,4 @@ const Lendas = {
 };
 { const t0 = Cerrado.tick; Cerrado.tick = function () { t0.call(this); Lendas.tick(); Lendas.sinais(); }; }
 /* abre antes as folhas de quem pode aparecer de repente */
-Folhas.extra = () => { const o = [], perto = ([x, y], r = 760) => Math.abs(P.x - x) < r && Math.abs(P.y - y) < r; if (S.flags.sabeSaci && perto(M.L.campina)) o.push('b_saci'); if (S.flags.sabeMula && perto(M.L.capela)) o.push('b_mula'); if (perto(M.L.queimado)) o.push('b_boitata', 'b_gomo'); if (perto([FZ.x + QX * 20, FZ.y + QY * 20], 1100)) for (const a of S.faz.an) { o.push(FOLHA_DE[a.t === 'galinha' ? 'galinha' + (a.v || 0) % 3 : a.t]); if (a.t === 'cavalo') o.push('b_cavalos'); } return o; };
+Folhas.extra = () => { const o = [], perto = ([x, y], r = 760) => Math.abs(P.x - x) < r && Math.abs(P.y - y) < r; if (S.flags.sabeSaci && perto(M.L.campina)) o.push(FOLHA_DE.saci); if (S.flags.sabeMula && perto(M.L.capela)) o.push('b_mula'); if (perto(M.L.queimado)) o.push('b_boitata', 'b_gomo'); if (perto([FZ.x + QX * 20, FZ.y + QY * 20], 1100)) for (const a of S.faz.an) { o.push(FOLHA_DE[a.t === 'galinha' ? 'galinha' + (a.v || 0) % 3 : a.t]); if (a.t === 'cavalo') o.push('b_cavalos'); } return o; };

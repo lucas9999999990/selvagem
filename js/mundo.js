@@ -2,7 +2,7 @@
 /* ============================================================
    MUNDO: imagens, mapa, colisão, luz, clima e desenho da cena
    ============================================================ */
-const FOLHAS = ['mato', 'icones', 'peixes', 'vila', 'fazenda', 'icones2', 'lendasi', 'toca', 'icones3', 'icones4', 'icones5', 'tiros', 'regioes', 'coisas2', 'ef_luz', 'ef_peca', 'ef_chao', 'ef_traco'], Img = {};
+const FOLHAS = ['mato', 'icones', 'peixes', 'vila', 'fazenda', 'icones2', 'lendasi', 'toca', 'icones3', 'icones4', 'icones5', 'tiros', 'regioes', 'coisas2', 'ef_luz', 'ef_peca', 'ef_chao', 'ef_traco', 'chefesc'], Img = {};
 /* casas, moradores e inimigos novos vêm em folhas próprias. FOLHA_DE diz em qual cada um está */
 const FOLHA_DE = {}; for (const n in ARTE.gente) FOLHA_DE[n] = 'g_' + n; for (const n in ARTE.bichos) FOLHA_DE[n] = 'b_' + n; for (const n in VILA.mato) { VILA.mato[n].fl = 'vila'; ARTE.mato[n] = VILA.mato[n]; } for (const n in VILA.povo) { FOLHA_DE[n] = 'g_' + n; ARTE.gente[n] = VILA.povo[n]; } for (const n in VILA.feras) { FOLHA_DE[n] = 'b_' + n; ARTE.bichos[n] = VILA.feras[n]; }
 for (const n in FAZEND.mato) { FAZEND.mato[n].fl = 'fazenda'; ARTE.mato[n] = FAZEND.mato[n]; } for (const n in NOVO.mato) { NOVO.mato[n].fl = 'coisas2'; ARTE.mato[n] = NOVO.mato[n]; } for (const n in REGIOES.mato) { REGIOES.mato[n].fl = 'regioes'; ARTE.mato[n] = REGIOES.mato[n]; } for (const n in FAZEND.feras) { FOLHA_DE[n] = 'b_' + n; ARTE.bichos[n] = FAZEND.feras[n]; } for (const n in FAZEND.gente) { FOLHA_DE[n] = 'g_' + n; ARTE.gente[n] = FAZEND.gente[n]; } for (const n in FAZEND.ui) { FAZEND.ui[n].fl = 'icones2'; ARTE.ui[n] = FAZEND.ui[n]; }

@@ -37,7 +37,7 @@ Object.assign(ROUPAS, {
   a_guizo: { nome: 'Guizo de cascavel', slot: 'amuleto', d: 'Esquivar no instante do golpe deixa todos os inimigos na metade da velocidade por um tempo.' },
   a_fita: { nome: 'Fita do Bonfim', slot: 'amuleto', d: 'São três nós. Cada um segura um golpe forte e desata. De manhã, os nós voltam.' },
   a_corisco: { nome: 'Pedra de corisco', slot: 'amuleto', d: 'Acerto crítico chama um raio em cima do inimigo.' },
-  a_sino: { nome: 'Sino do vaqueiro', slot: 'amuleto', d: 'O Caramelo morde o dobro, mais rápido, e atrapalha quem ele ataca.' }
+  a_sino: { nome: 'Sino do vaqueiro', slot: 'amuleto', d: 'Seu companheiro ataca com o dobro da força, mais rápido, e atrapalha quem ele ataca.' }
 });
 
 /* ------------------------ Onde conseguir ------------------------ */

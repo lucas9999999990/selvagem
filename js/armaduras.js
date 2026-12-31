@@ -67,7 +67,7 @@ const BICHO = {
     e: ['Instinto da Matilha', 8, 'Companheiros do seu lado batem 70% mais forte e correm mais.'],
     c: ['Pele Impermeável', 16, 'Veneno dura um terço do tempo, e o fôlego volta 35% mais rápido.', { folego: .35 }],
     b: ['Passo de Caça', 6, 'A esquiva corta qualquer ataque seu no meio. O último golpe da sequência dói 30% mais.'],
-    l: ['Mãos de Pescador', 6, 'O golpe carregado manda o Caramelo morder o mesmo alvo na hora. Sem ele por perto, morde o espírito da ariranha. Na pesca, a linha aguenta mais e o peixe cansa mais rápido.'],
+    l: ['Mãos de Pescador', 6, 'O golpe carregado manda o seu companheiro atacar o mesmo alvo na hora. Sem bicho por perto, morde o espírito da ariranha. Na pesca, a linha aguenta mais e o peixe cansa mais rápido.'],
     s: ['Frenesi', 'Cada acerto seguido acelera seus ataques. Com 10, você entra em frenesi por 6 segundos.'],
     t: { e: ['Ache o Caramelo', () => S.flags.caoResolvido, 1], b: ['Pesque 20 peixes', () => pescados(), 20], c: ['Vença 8 caranguejeiras', () => S.mortos.aranha, 8], l: ['Ofereça 10 peixes e 3 iscas vivas', { $peixe: 10, iscaviva: 3 }] } },
   sapo: { nome: 'Sapo-Ponta-de-Flecha', tipo: 'Veneno e acrobacia', cor: '#58a8f0', lugar: 'virada', pos: [3510, 352],
@@ -192,7 +192,7 @@ const temGarra = i => usa('b', 'tatu') || !!(i === 'f' || S.tun[i]) && S.pecas.i
 function tunel(i) {
   if (!temGarra(i)) { UI.falar([['', 'Terra fofa, cavada por bicho grande. Dá para ouvir o eco de um túnel comprido lá embaixo.'], ['', S.pecas.includes('xb_tatu') ? 'Este ainda está fechado. Calce as Garras Escavadoras para abrir.' : 'Só garra de tatu-canastra abre isso.']]); return; }
   if (!S.tun[i]) { S.tun[i] = 1; if (i !== 'f') montarProps(); }
-  UI.falar([['', 'O túnel se divide no escuro. Para onde você cava?']], null, [...tuneis().filter(q => q[0] !== i).map(([j, t, x, y]) => ({ t, fn: () => UI.cortina(() => { P.x = x; P.y = y + 20; P.rota = null; S.tun[j] = 1; montarProps(); desentalar(P, P.r); const c = J.gente.find(g => g.id === 'caramelo'); if (c && S.flags.cao === 'comigo') { c.x = P.x; c.y = P.y; } J.bichos = J.bichos.filter(e => e.mestre); cuidarBichos(1); camera(1); Som.fx('pedra'); poeira(P.x, P.y, 20, 2); }, 'Terra nos olhos, raiz no rosto. O ar volta de repente.', () => salvar()) })), { t: 'Ficar aqui.' }]);
+  UI.falar([['', 'O túnel se divide no escuro. Para onde você cava?']], null, [...tuneis().filter(q => q[0] !== i).map(([j, t, x, y]) => ({ t, fn: () => UI.cortina(() => { P.x = x; P.y = y + 20; P.rota = null; S.tun[j] = 1; montarProps(); desentalar(P, P.r); Pets.leva(); J.bichos = J.bichos.filter(e => e.mestre); cuidarBichos(1); camera(1); Som.fx('pedra'); poeira(P.x, P.y, 20, 2); }, 'Terra nos olhos, raiz no rosto. O ar volta de repente.', () => salvar()) })), { t: 'Ficar aqui.' }]);
 }
 
 /* ------------------------ Efeitos que acontecem sozinhos ------------------------ */

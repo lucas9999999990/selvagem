@@ -32,7 +32,7 @@ const Rato = {
   // distância do clique até uma coisa que dá para usar; infinito se o clique caiu fora do desenho dela
   toca(c, x, y, o) {
     const dx = Math.abs(c.x - x), dy = c.y - y; if (o && o.s) { const s = o.s, w = Math.min(s[2], 110), h = Math.min(s[3], 96); if (Math.abs(c.x - o.x) > w / 2 + 2 || c.y > o.y + (s[3] - s[5]) + 3 || c.y < o.y + (s[3] - s[5]) - h - 3) return 1e9; return dist(c.x, c.y, o.x, o.y - Math.min(18, h / 3)); }
-    if (o && o.e) return dx < 22 && dy < 14 && dy > -26 ? dist(c.x, c.y, x, y) : 1e9; if (o && o.id === 'caramelo') return dx < 16 && dy < 9 && dy > -28 ? dist(c.x, c.y, x, y - 10) : 1e9; if (o) return dx < 15 * (o.verde ? 2.4 : 1) && dy < 10 && dy > -54 * (o.verde ? 1.6 : 1) ? dist(c.x, c.y, x, y - 22) * .7 : 1e9;
+    if (o && o.e) return dx < 22 && dy < 14 && dy > -26 ? dist(c.x, c.y, x, y) : 1e9; if (o && o.gaiola) return dx < 34 && dy < 14 && dy > -44 ? dist(c.x, c.y, x, y - 14) : 1e9; if (o && o.pet) { const z = o.z || 0; return dx < 20 && dy < 10 - z && dy > -30 - z ? dist(c.x, c.y, x, y - 10 - z) : 1e9; } if (o) return dx < 15 * (o.verde ? 2.4 : 1) && dy < 10 && dy > -54 * (o.verde ? 1.6 : 1) ? dist(c.x, c.y, x, y - 22) * .7 : 1e9;
     const d = dist(c.x, c.y, x, y - 8); return d < 24 ? d : 1e9;
   },
 
@@ -57,7 +57,7 @@ const Rato = {
     const d = dist(P.x, P.y, q.x, q.y), ok = P.est === 'livre';
     if (q.tipo === 'bicho') { const e = q.e; if (e.morto || e.sumiu || oculto(e) || q.t > 600) return this.para(); q.x = e.x; q.y = e.y; const longe = deLonge(ARMAS[armaAtual()]); if (dist(P.x, P.y, e.x, e.y) <= this.alcance(e)) { if (ok || P.est === 'ataque' || P.est === 'guarda') this.ataca(e); else if (longe) I.eixoR = null; return; } if (!q.rota || q.t % 14 === 0) q.rota = this.rota(e.x, e.y); }
     else if (q.tipo === 'usar') {
-      const a = q.alvo, r = a.r || 34; if (a.o && a.o.id === 'caramelo' && q.t % 20 === 0) { a.x = q.x = a.o.x; a.y = q.y = a.o.y; q.rota = this.rota(a.x, a.y); }
+      const a = q.alvo, r = a.r || 34; if (a.o && a.o.pet && q.t % 20 === 0) { a.x = q.x = a.o.x; a.y = q.y = a.o.y; q.rota = this.rota(a.x, a.y); }
       if (ok && (d < r * .72 || d < r && !(q.rota && q.rota.length))) { P.ang = Math.atan2(a.y - P.y, a.x - P.x); const u = procurarAlvo({ so: a }); if (!u) return this.para(); if (q.rep) { if (P.fol > 16 && P.comboT < 20) u.fn(); return; } this.para(); I.limpar(); u.fn(); return; }
     } else if (q.tipo === 'pesca' && ok && (q.t % 5 === 0 || !q.rota.length)) { const a = P.ang; P.ang = Math.atan2(q.y - P.y, q.x - P.x); if (Pesca.agua() && Pesca.pontoDe(66)) { this.para(); I.limpar(); return Pesca.comecar(); } P.ang = a; if (!q.rota.length) return this.para(); }
     const r = q.rota; if (!r || !r.length) { if (!(q.tipo === 'ir' && this.seg)) this.para(); return; } if (!ok) return;

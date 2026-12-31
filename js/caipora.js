@@ -84,7 +84,7 @@ IA.caipora = (e, d) => {
     // o grito na mata: empurra, espanta o cachorro e chama as queixadas
     case 'p_grito': e.ang = e.aP; e.an = 'grita'; e.q = 0; e.treme = 1; e.aviso = 1; if (e.t > 32) { e.treme = e.aviso = 0; e.muda('grito'); } return;
     case 'grito': {
-      e.an = 'grita'; e.q = 1; if (e.t === 1) { gritoDaMata(e.x, e.y, '#f0b0a0'); const c = J.gente.find(g => g.id === 'caramelo'); if (c && S.flags.cao === 'comigo') { c.medo = 420; c.de = e; } if (d < 132) { if (P.recebe(e.dano * .8, e, { empurra: 9 })) perderRumo(70); } }
+      e.an = 'grita'; e.q = 1; if (e.t === 1) { gritoDaMata(e.x, e.y, '#f0b0a0'); for (const c of Pets.todos()) { c.medo = c.pet === 'caramelo' ? 420 : 150; c.de = e; c.salto = null; } if (d < 132) { if (P.recebe(e.dano * .8, e, { empurra: 9 })) perderRumo(70); } }
       if (e.t === 20 && e.chama) { e.chama = 0; Som.fx('ronco'); for (let i = 0; i < 2; i++) for (let j = 0; j < 20; j++) { const a = rnd(TAU), x = e.x + Math.cos(a) * 130, y = e.y + Math.sin(a) * 105; if (!M.livre(x, y, 9)) continue; const b = new Bicho('queixada', x, y, { viu: 9999, dela: 1, est: 'luta', cd: 40 + i * 30 }); b.hp = b.max = Math.round(b.max * .55); J.bichos.push(b); poeira(x, y, 12, 1.6); break; } }
       if (e.t > 58) pausa(30, 60); return;
     }

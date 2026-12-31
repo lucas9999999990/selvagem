@@ -36,7 +36,7 @@ const Hab = {
   /* ---------- luta ---------- */
   fere(e, d, a, surpresa) {
     let m = 1; const f = e.hp / e.max; if (surpresa) { m += hb('dSurp'); e.surpT = J.t; } if (f >= 1) m += hb('dCheio'); if (f < .25) m += hb('dFraco'); if (e.tonto > 0 || e.paral > J.t || e.presoT > 0) m += hb('dTonto'); if (e.sangraT > 0) m += hb('dSangrando'); if (e.venenoT > 0) m += hb('dEnv'); if (e.queimaT > 0) m += hb('dQueima'); if (e.mestre) m += hb('dChefe'); if (e.B.assombra || e.B.noite) m += hb('dAss'); if (P.hp < P.max * .4) m += hb('dBaixa');
-    if (a.tipo === 'golpe' && a.C && a.C.golpes && a.i === a.C.golpes.length - 1) m += hb('dUlt'); if (hb('dDist') && dist(e.x, e.y, P.x, P.y) > 150) m += hb('dDist'); const tiro = a.tipo === 'flecha' || a.tipo === 'dardo'; if (tiro && Math.hypot(P.vx, P.vy) < .3) m += hb('dParado'); if (e.mordT > J.t) m += hb('caoP');
+    if (a.tipo === 'golpe' && a.C && a.C.golpes && a.i === a.C.golpes.length - 1) m += hb('dUlt'); if (hb('dDist') && dist(e.x, e.y, P.x, P.y) > 150) m += hb('dDist'); const tiro = a.tipo === 'flecha' || a.tipo === 'dardo'; if (tiro && Math.hypot(P.vx, P.vy) < .3) m += hb('dParado'); if (e.mordT > J.t) m += hb('caoP'); if (e.marcaT > J.t) m += .12;
     if (hb('marcaL')) { if (tiro) { if (!(e.miraLT > J.t)) this.diz(e, 'Na mira', '#ffe08a'); e.miraLT = J.t + 360; } else if (e.miraLT > J.t) { e.miraLT = 0; m += .3; Som.fx('critico', .6); faiscas(e.x, e.y, e.alt * .6, 10, ['#ffe08a', '#ffffff'], 2.6, { brilha: 1 }); } }
     return d * m;
   },
@@ -63,7 +63,7 @@ const Hab = {
     if (e.B.foge || e.semXP) return; if (hb('curaKill') && P.hp < P.max) { const n = Math.round(P.max * hb('curaKill')); P.hp = Math.min(P.max, P.hp + n); texto(P.x, P.y - 46, '+' + n, '#b4e87a'); UI.sujo = 1; } if (hb('moedaKill')) ganhaMoeda(hb('moedaKill')); if (hb('ventoKill')) { P.efeitos.vento = 240; calcular(); }
   },
   fecha(f, op) { if (!hb('fechado') || op.semAparar && !f || !chance(hb('fechado'))) return false; texto(P.x, P.y - 48, 'Corpo fechado', '#d8c8ff'); Som.fx('aparar', .6); P.inv = Math.max(P.inv, 14); return true; },
-  reduz(d, f, op) { let m = 1 - hb('reduz'); if (op.proj) m -= hb('redProj'); if (P.hp < P.max * .3) m -= hb('redBaixa'); if (P.monta) m -= hb('selaF'); if (hb('caoG') && S.flags.cao === 'comigo') { const c = J.gente.find(g => g.id === 'caramelo'); if (c && dist(c.x, c.y, P.x, P.y) < 150) m -= hb('caoG'); } m = Math.max(.25, m); if (efeito('jatoba')) m *= .3; return d * m; },
+  reduz(d, f, op) { let m = 1 - hb('reduz'); if (op.proj) m -= hb('redProj'); if (P.hp < P.max * .3) m -= hb('redBaixa'); if (P.monta) m -= hb('selaF'); if (hb('caoG')) { const c = Pets.meu(); if (c && dist(c.x, c.y, P.x, P.y) < 150) m -= hb('caoG'); } m -= Pets.reduz(f); m = Math.max(.25, m); if (efeito('jatoba')) m *= .3; return d * m; },
   apanhou(d, f, op) {
     this.emb = 0; if (!f || !(f.hp > 0) || f.morto || op.proj || op.x !== undefined) return; if (efeito('jatoba')) ferir(f, 0, { direto: d * 1.2 + 4, tipo: 'espinho' }); else if (hb('espinho')) ferir(f, 0, { direto: d * hb('espinho') + 1, tipo: 'espinho' });
     if (hb('choque') && !f.morto && !(P.choqT > J.t)) { P.choqT = J.t + 90; elo(P.x, P.y - 24, f.x, f.y - f.alt * .5); ferir(f, 0, { direto: danoArma() * .3, tipo: 'raio' }); if (!f.morto && !f.mestre) f.atordoar(28); }
