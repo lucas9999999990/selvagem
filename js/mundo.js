@@ -205,7 +205,6 @@ function iluminar(g, X, Y, W, H) {
 }
 function apresentar() {
   const f = Tela.gf, k = Tela.k, q = k / Tela.R; f.globalAlpha = 1; if (Tela.direto) f.setTransform(1, 0, 0, 1, 0, 0); else if (!Tela.nit || !Nit.passa(f, Tela.cena, Math.round((cam.x - camQ(cam.x)) * k), Math.round((cam.y - camQ(cam.y)) * k), q)) { if (Tela.direto) return; f.imageSmoothingEnabled = true; f.drawImage(Tela.cena, -Math.round((cam.x - camQ(cam.x)) * k), -Math.round((cam.y - camQ(cam.y)) * k), Tela.cena.width * q, Tela.cena.height * q); }
-  if (P && P.hp < P.max * .3 && !P.morta) { f.fillStyle = `rgba(120,16,8,${.10 + Math.sin(J.t * .09) * .05})`; f.fillRect(0, 0, Tela.final.width, Tela.final.height); }
   for (const x of J.fx) if (x.tela) x.tela(f, x, Tela.final.width, Tela.final.height);
   // textos em cima, na resolução cheia
   f.textAlign = 'center'; f.lineJoin = 'round'; for (const x of J.txt) { const pq = x.a < 9 ? 1 + .85 * (1 - x.a / 9) ** 2 : 1, tam = Math.round((x.g > 1 ? 16 : 12) * Tela.kt * pq); f.font = `${tam}px Bahiana, sans-serif`; f.globalAlpha = x.a > 34 ? (50 - x.a) / 16 : 1; const X = (x.x - cam.x) * k, Y = (x.y - cam.y) * k; f.lineWidth = 2.6 * Tela.kt; f.strokeStyle = '#12100c'; f.strokeText(x.t, X, Y); f.fillStyle = x.cor; f.fillText(x.t, X, Y); } f.globalAlpha = 1;

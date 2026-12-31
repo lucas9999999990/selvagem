@@ -33,6 +33,8 @@ const I = {
   lerControle() {
     let g = null; try { for (const p of navigator.getGamepads ? navigator.getGamepads() : []) if (p && p.connected) { g = p; break; } } catch (e) { } if (!g) return;
     const n = {}; for (const b in CTRL) if (g.buttons[b] && g.buttons[b].pressed) n[CTRL[b]] = true; const x = g.axes[0] || 0, y = g.axes[1] || 0, l = Math.hypot(x, y); this.eixo = l > .25 ? [x / Math.max(1, l), y / Math.max(1, l)] : null; if (l > .6 && typeof UI !== 'undefined' && UI.menu) { if (Math.abs(x) > Math.abs(y)) n[x > 0 ? 'dir' : 'esq'] = true; else n[y > 0 ? 'baixo' : 'cima'] = true; }
+    // L2 segurado: L1, R1 e Y soltam os três poderes
+    if (typeof UI !== 'undefined' && !UI.menu) for (const [a, b] of [['troca', 'pod1'], ['aparar', 'pod2'], ['pocao', 'pod3']]) if (n[a] && !this.ctrl[a] && (this.ctrl[b] || n.lento && this.ctrl.lento)) { delete n[a]; n[b] = true; }
     for (const a in n) if (!this.ctrl[a]) { this.novos.add(a); this.usaCtrl = true; if (typeof UI !== 'undefined') UI.teclaMenu(a); } this.ctrl = n;
   }
 };

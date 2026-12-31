@@ -19,9 +19,10 @@
 <body>
 <canvas id="tela" aria-label="Cena do jogo"></canvas>
 
+<div id="sangue" class="some"></div>
 <div id="hud" class="some">
-  <div id="vida"><i id="hRosto" class="ic"></i><div><div class="linha"><b id="hNivel"></b><span id="hEfeitos"></span></div><div class="barra v"><i id="hHp"></i><span id="hHpT"></span></div><div class="barra f" id="hFolB"><i id="hFol"></i></div><div class="barra x"><i id="hXp"></i></div></div></div>
-  <div id="maos"><div id="hA1" class="casa"></div><div id="hA2" class="casa"></div><div id="hCura" class="casa"></div><div id="hFrasco" class="casa"></div><div id="hH1" class="casa hab some"></div><div id="hH2" class="casa hab some"></div><div id="hH3" class="casa hab some"></div><div id="hH4" class="casa hab some"></div><div id="hP1" class="casa hab pod some"></div><div id="hP2" class="casa hab pod some"></div><div id="hP3" class="casa hab pod some"></div></div>
+  <div id="vida"><div><div class="linha"><b id="hNivel"></b><span id="hEfeitos"></span></div><div class="barra v"><i id="hHp"></i><span id="hHpT"></span></div><div class="barra f" id="hFolB"><i id="hFol"></i></div><div class="barra x"><i id="hXp"></i></div></div></div>
+  <div id="cinto"><i class="correia"></i><div id="cV" class="cuia"><canvas></canvas><b></b><small></small></div><i class="estrela"></i><div id="maos"><div id="hA1" class="casa"></div><div id="hA2" class="casa"></div><div id="hCura" class="casa"></div><div id="hFrasco" class="casa"></div><div id="hH1" class="casa hab some"></div><div id="hH2" class="casa hab some"></div><div id="hH3" class="casa hab some"></div><div id="hH4" class="casa hab some"></div><div id="fivela"><canvas id="cXp"></canvas><small>nível</small><b></b><span id="cPts" class="some"></span></div><div id="hP1" class="casa hab pod vago"></div><div id="hP2" class="casa hab pod vago"></div><div id="hP3" class="casa hab pod vago"></div></div><i class="estrela"></i><div id="cF" class="cuia"><canvas></canvas><b></b><small>fôlego</small></div><div id="efs"></div></div>
   <div id="rumo"><div class="topo"><span id="hHora"></span><span id="hMoeda"></span></div><div id="missao"><i id="seta"></i><div><b id="mNome"></b><p id="mNota"></p><small id="mDist"></small></div></div></div>
   <div id="chefe" class="some"><b></b><div class="barra v"><i></i></div></div>
   <button id="usar" class="some"></button>
@@ -87,6 +88,7 @@
 <script src="js/jogo.js"></script>
 <script src="js/som.js"></script>
 <script src="js/clique.js"></script>
+<script src="js/cinto.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/obra.js"></script>
 <script src="js/arsenal.js"></script>
