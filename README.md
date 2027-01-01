@@ -44,7 +44,8 @@ Jogo e direção: Lucas Ferreira Santos.
 
 Material livre usado no jogo:
 
-- Sons: pacotes da Kenney (impact, RPG e interface) e gravações CC0
+- Sons de golpe, objetos e menus: pacotes da Kenney (impact, RPG e interface), CC0, e outros pacotes livres
+- Sons da natureza e dos bichos: parte vem do [Moodist](https://github.com/remvze/moodist) (gravações do Pixabay e CC0) e do [Blanket](https://github.com/rafaelmardojai/blanket). A licença de cada gravação ainda está sendo conferida, e algumas vão ser trocadas
 - Música: composição própria com os instrumentos do VSCO 2 Community Edition e do Spanish Classical Guitar, em domínio público
 - Texturas de efeito: Kenney Particle Pack e Picster VFX, CC0
 - Corpo humano usado como base dos personagens: MakeHuman, CC0
